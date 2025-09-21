@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MLR Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>MLR - Predict Profit</h1>
+        <form method="POST">
+            <label>R&D Spend:</label>
+            <input type="number" step="any" name="rd_spend" required>
+
+            <label>Administration:</label>
+            <input type="number" step="any" name="administration" required>
+
+            <label>Marketing Spend:</label>
+            <input type="number" step="any" name="marketing" required>
+
+            <label>State Code (Already Encoded):</label>
+            <input type="number" name="state_code" min="0" max="2" required>
+            <small>Enter: 0 = California, 1 = Florida, 2 = New York</small>
+
+            <button type="submit" class="btn blue">Predict</button>
+        </form>
+        {% if prediction is not none %}
+            <div class="result">Predicted Profit: <strong>${{ prediction | round(2) }}</strong></div>
+        {% endif %}
+
+        <!-- Back button -->
+        <a href="{{ url_for('index') }}" class="btn gray">Back to Model Selection</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Regression Model</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Select a Regression Model</h1>
+        <a href="{{ url_for('slr') }}" class="btn red">Simple Linear Regression (SLR)</a>
+        <a href="{{ url_for('mlr') }}" class="btn blue">Multiple Linear Regression (MLR)</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SLR Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>SLR - Predict Salary</h1>
+        <form method="POST">
+            <label>Years of Experience:</label>
+            <input type="number" step="any" name="experience" required>
+            <button type="submit" class="btn red">Predict</button>
+        </form>
+        {% if prediction is not none %}
+            <div class="result">Predicted Salary: <strong>${{ prediction | round(2) }}</strong></div>
+        {% endif %}
+
+        <!-- Back button -->
+        <a href="{{ url_for('index') }}" class="btn gray">Back to Model Selection</a>
+    </div>
+</body>
+</html>
